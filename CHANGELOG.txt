@@ -1,0 +1,9 @@
+CHANGELOG — Nikon Film-Like Flexible Color Picture Controls (.NP3)
+Date: 2026-12-03
+Derived from: spektrafilm profiles (Andrea Volpato, CC BY-SA 4.0) rendered via Film-Simulation v3.0.0-mod1 (0.1.0+libraw.202611+vram1).
+
+v1.0.0 (2026-12-03):
+- Initial release of 29 Nikon Flexible Color (.NP3, 978 bytes) film-simulation Picture Controls.
+- Includes 17 color negative stocks (paired with default print papers), 4 Kodak Vision3 + Kodak 2393 high-contrast print stock variants, 4 color reversal (slide) films, and 4 black-and-white negative films with 8-band spectral luminance response.
+- Tuned for camera out-of-camera (SOOC) usability with gentle black-floor and neutral-axis regularization.
+- Provided in both readable Named/ filenames and camera-ready NIKON/CUSTOMPC/PICCON01.NP3..PICCON29.NP3 format.
