@@ -1,12 +1,17 @@
 # 尼康自定义优化校准 · 物理胶片模拟预设集（Flexible Color `.NP3`）
 
-> 本仓库提供 **29 款**适用于尼康 **Flexible Color（灵活色彩）** 的机内自定义优化校准 `.NP3` 预设，基于 81 波长物理胶片与暗房相纸模拟引擎（[Film-Simulation v3.0.0-mod1](https://github.com/baigeili341-dev/Film-Simulation) / [spektrafilm](https://github.com/andreavolpato/spektrafilm)）精确采样并在 CIE Lab（$\Delta E_{2000}$）空间拟合生成。
+> 本仓库提供 **29 款（v2.0.0）**适用于尼康 **Flexible Color（灵活色彩）** 的机内自定义优化校准 `.NP3` 预设，基于 81 波长物理胶片与暗房相纸模拟引擎（[SpektraLab-Windows V2](https://github.com/zhao-hang-yu/SpektraLab-Windows) / [JamesQiu2005/SpektraLab](https://github.com/JamesQiu2005/SpektraLab) / [spektrafilm](https://github.com/andreavolpato/spektrafilm)）精确采样并在 CIE Lab（$\Delta E_{2000}$）空间拟合生成。
+>
+> **v2.0.0 核心升级**：
+> - 切换至新版 **Minilab 65³（Portra 400 + Portra Endura）+ Negative Hue（底片色相恢复与 Oklab 相纸色域压缩）** 校准管线，解决旧版纯光学印相在高饱和区的色相偏斜（如紫偏蓝），29 款平均拟合误差 $\Delta E_{2000}$ 由 3.72 降至 **3.43**；
+> - 新增 4 款经典人像负片：**Kodak Portra 160NC / 160VC / 400NC / 400VC**；
+> - 电影负片统一精简为经典 **Kodak Vision 2383**，并将 **CineStill 800T** 改配静照相纸 **Kodak Supra Endura**，彻底消除与 Vision3 500T 的重复，29 款全部唯一；
+> - 为静照彩负按性格做差异化相纸匹配（机内名称后缀：`SE` = Supra Endura、`EP` = Endura Premier、`EE` = Ektacolor Edge）。
 >
 > **系列配套仓库**：
+> - Windows 引擎修改版：[Film-Simulation](https://github.com/baigeili341-dev/Film-Simulation)
 > - R3D / 尼康 ZR `Log3G10 → Rec.709 (-1.7 EV)` 3D LUT：[Log3g10_to_rec.709_filmlike_3DLut](https://github.com/baigeili341-dev/Log3g10_to_rec.709_filmlike_3DLut)
 > - 尼康 N-Log `BT.2020 → Rec.709 (-1.7 EV)` 3D LUT：[N-log_to_Rec.709_FilmLike_3DLut](https://github.com/baigeili341-dev/N-log_to_Rec.709_FilmLike_3DLut)
-
-*注：左列为尼康 Z5 II 原片中性解码，中列为物理胶片引擎原生渲染，右列为本仓库 `.NP3` 拟合模型预览。*
 
 ---
 
@@ -60,38 +65,38 @@
 
 ---
 
-## 全部 29 款胶片预设清单
+## 全部 29 款胶片预设清单（v2.0.0）
 
-### 一、彩色负片（17 款，配软件默认相纸）
+### 一、彩色静照负片（16 款，含差异化相纸搭配与新版 Portra NC/VC）
 
-| 卡槽文件 | 机内显示名（`Named/`） | 胶片 + 对应相纸 | 拟合平均 $\Delta E_{2000}$ | 风格特点 |
-|---|---|---|---:|---|
-| `PICCON01.NP3` | `CineStill 800T` | CineStill 800T + Kodak 2383 | 4.27 | 钨丝灯电影卷，清冷蓝青暗部与电影反差（注 1） |
-| `PICCON02.NP3` | `Fuji C200` | Fujifilm C200 + Crystal Archive Type II | 4.17 | 经典日系民用卷，明亮青绿与鲜活暖色 |
-| `PICCON03.NP3` | `Fuji Pro 400H` | Fujifilm Pro 400H + Crystal Archive Type II | 3.54 | 柔和清透的青绿高光与低反差肤色 |
-| `PICCON04.NP3` | `Fuji X-Tra 400` | Fujifilm X-Tra 400 + Crystal Archive Type II | 4.63 | 略带浓郁反差的日常街头富士色彩 |
-| `PICCON05.NP3` | `Kodak Ektar 100` | Kodak Ektar 100 + Portra Endura | 4.82 | 高饱和鲜艳风光卷，红黄突出、对比扎实 |
-| `PICCON06.NP3` | `Kodak Gold 200` | Kodak Gold 200 + Portra Endura | 4.11 | 标志性温暖金黄氛围，晴天/人文百搭 |
-| `PICCON07.NP3` | `Kodak Portra 160` | Kodak Portra 160 + Portra Endura | 4.64 | 细腻柔和的浅调人像卷，肤色干净温和 |
-| `PICCON08.NP3` | `Kodak Portra 400` | Kodak Portra 400 + Portra Endura | 4.23 | 均衡自然的暖调人像与日常全能卷 |
-| `PICCON09.NP3` | `Kodak Portra 800` | Kodak Portra 800 + Portra Endura | 3.64 | 比 Portra 400 略饱满温暖，暗光/傍晚极佳 |
-| `PICCON10.NP3` | `Portra 800 Push 1` | Portra 800（迫冲 +1 档）+ Portra Endura | 4.61 | 反差与色度进一步增强的迫冲质感 |
-| `PICCON11.NP3` | `Portra 800 Push 2` | Portra 800（迫冲 +2 档）+ Portra Endura | 5.39 | 高反差、浓郁深沉的重度迫冲风格 |
-| `PICCON12.NP3` | `Kodak Ultramax 400` | Kodak Ultramax 400 + Portra Endura | 3.70 | 明快鲜艳的经典消费级柯达卷 |
-| `PICCON13.NP3` | `Kodak Verita 200D` | Kodak Verita 200D + Kodak 2383 | 3.73 | 日光电影负片，柔和耐看的影院层次 |
-| `PICCON14.NP3` | `Vision3 50D 2383` | Kodak Vision3 50D + Kodak 2383 | 3.31 | 细腻低感光日光电影卷配经典 2383 拷贝片 |
-| `PICCON15.NP3` | `Vision3 200T 2383` | Kodak Vision3 200T + Kodak 2383 | 4.36 | 钨丝灯电影卷，青蓝氛围突出 |
-| `PICCON16.NP3` | `Vision3 250D 2383` | Kodak Vision3 250D + Kodak 2383 | 3.41 | 万能日光电影卷，青橙影调经典均衡 |
-| `PICCON17.NP3` | `Vision3 500T 2383` | Kodak Vision3 500T + Kodak 2383 | 4.27 | 夜景/室内钨丝灯主力电影卷（注 1） |
+| 卡槽文件 | 机内显示名（`Named/`） | 胶片 + 对应相纸 | 校准路径 | 拟合平均 $\Delta E_{2000}$ | 风格特点 |
+|---|---|---|---|---:|---|
+| `PICCON01.NP3` | `CineStill 800T SE` | CineStill 800T + Kodak Supra Endura | Negative Hue | 3.14 | C-41 静照印相钨丝灯夜景卷，与 Vision3 500T 2383 明显区隔 |
+| `PICCON02.NP3` | `Fuji C200` | Fujifilm C200 + Crystal Archive Type II | Negative Hue | 4.10 | 经典日系民用卷，明亮青绿与鲜活暖色 |
+| `PICCON03.NP3` | `Fuji Pro 400H` | Fujifilm Pro 400H + Crystal Archive Type II | Negative Hue | 3.35 | 柔和清透的青绿高光与低反差日系肤色 |
+| `PICCON04.NP3` | `Fuji X-Tra 400` | Fujifilm X-Tra 400 + Crystal Archive Type II | Negative Hue | 4.59 | 略带浓郁反差的日常街头富士色彩 |
+| `PICCON05.NP3` | `Kodak Ektar 100 EP` | Kodak Ektar 100 + Kodak Endura Premier | Negative Hue | 5.21 | 高饱和风光卷配明快通透的 Endura Premier，色彩爆发力强 |
+| `PICCON06.NP3` | `Kodak Gold 200 EE` | Kodak Gold 200 + Kodak Ektacolor Edge | Negative Hue | 4.24 | 经典金黄日常卷配民用冲印相纸，温暖柔和“老相册”氛围 |
+| `PICCON07.NP3` | `Kodak Portra 160` | Kodak Portra 160 + Kodak Portra Endura | Negative Hue | 3.46 | 细腻柔和的浅调人像卷，肤色干净温和 |
+| `PICCON08.NP3` | `Portra 160NC` | Kodak Portra 160NC + Kodak Portra Endura | Negative Hue | 3.41 | 新增经典 Natural Color 160，淡雅低反差婚纱/人像首选 |
+| `PICCON09.NP3` | `Portra 160VC SE` | Kodak Portra 160VC + Kodak Supra Endura | Negative Hue | 3.98 | 新增 Vivid Color 160 配中反差相纸，饱和与立体感更扎实 |
+| `PICCON10.NP3` | `Kodak Portra 400` | Kodak Portra 400 + Kodak Portra Endura | **Minilab 65³** | 3.92 | 官方 65³ 彩扩校准黄金组合，均衡自然的暖调全能人像卷 |
+| `PICCON11.NP3` | `Portra 400NC` | Kodak Portra 400NC + Kodak Portra Endura | Negative Hue | 3.37 | 新增经典 Natural Color 400，高宽容柔和肤色 |
+| `PICCON12.NP3` | `Portra 400VC SE` | Kodak Portra 400VC + Kodak Supra Endura | Negative Hue | 4.00 | 新增 Vivid Color 400 配 Supra Endura，色彩更鲜活立体 |
+| `PICCON13.NP3` | `Kodak Portra 800` | Kodak Portra 800 + Kodak Portra Endura | Negative Hue | 3.08 | 饱满温暖的高感人像卷，暗光/傍晚过渡平顺 |
+| `PICCON14.NP3` | `Portra 800 Push 1` | Portra 800（迫冲 +1 档）+ Kodak Portra Endura | Negative Hue | 4.01 | 反差与色度进一步增强的迫冲质感 |
+| `PICCON15.NP3` | `Portra 800 Push 2` | Portra 800（迫冲 +2 档）+ Kodak Portra Endura | Negative Hue | 4.72 | 高反差、浓郁深沉的重度迫冲风格 |
+| `PICCON16.NP3` | `Ultramax 400 EE` | Kodak Ultramax 400 + Kodak Ektacolor Edge | Negative Hue | 3.91 | 400 度全能消费卷配民用冲印相纸，自然怀旧扫街味 |
 
-### 二、Kodak Vision3 × Kodak 2393 拷贝片变体（4 款，更高反差电影感）
+### 二、电影负片（5 款，统一配 Kodak Vision 2383）
 
-| 卡槽文件 | 机内显示名（`Named/`） | 胶片 + 对应相纸 | 拟合平均 $\Delta E_{2000}$ | 风格特点 |
-|---|---|---|---:|---|
-| `PICCON18.NP3` | `Vision3 50D 2393` | Kodak Vision3 50D + Kodak Vision Premier 2393 | 3.23 | 比 2383 更深沉的黑位与更利落的反差 |
-| `PICCON19.NP3` | `Vision3 200T 2393` | Kodak Vision3 200T + Kodak Vision Premier 2393 | 4.43 | 夜景冷调增强、暗部更紧实 |
-| `PICCON20.NP3` | `Vision3 250D 2393` | Kodak Vision3 250D + Kodak Vision Premier 2393 | 3.34 | 浓郁厚重的院线高反差日光电影感 |
-| `PICCON21.NP3` | `Vision3 500T 2393` | Kodak Vision3 500T + Kodak Vision Premier 2393 | 4.39 | 高反差深黑夜景电影卷 |
+| 卡槽文件 | 机内显示名（`Named/`） | 胶片 + 对应拷贝片 | 校准路径 | 拟合平均 $\Delta E_{2000}$ | 风格特点 |
+|---|---|---|---|---:|---|
+| `PICCON17.NP3` | `Kodak Verita 200D` | Kodak Verita 200D + Kodak Vision 2383 | Negative Hue | 2.91 | 日光电影负片，柔和耐看的影院层次 |
+| `PICCON18.NP3` | `Vision3 50D 2383` | Kodak Vision3 50D + Kodak Vision 2383 | Negative Hue | 3.02 | 细腻低感光日光电影卷配经典 2383 拷贝片 |
+| `PICCON19.NP3` | `Vision3 200T 2383` | Kodak Vision3 200T + Kodak Vision 2383 | Negative Hue | 3.19 | 钨丝灯电影卷，青蓝暗部与院线反差突出 |
+| `PICCON20.NP3` | `Vision3 250D 2383` | Kodak Vision3 250D + Kodak Vision 2383 | Negative Hue | 2.98 | 万能日光电影卷，青橙影调经典均衡 |
+| `PICCON21.NP3` | `Vision3 500T 2383` | Kodak Vision3 500T + Kodak Vision 2383 | Negative Hue | 3.28 | 夜景/室内钨丝灯主力电影卷，暗部下潜深沉 |
 
 ### 三、彩色反转片 / 正片（4 款，正片直扫）
 
@@ -102,7 +107,7 @@
 | `PICCON24.NP3` | `Ektachrome 100` | Kodak Ektachrome 100 | 3.61 | 清爽冷峻、高光利落的现代反转片 |
 | `PICCON25.NP3` | `Kodak Kodachrome 64` | Kodak Kodachrome 64 | 3.87 | 经典复古纪实正片，浓郁暗红与独特年代影调 |
 
-### 四、黑白负片（4 款，配 Ilford Multigrade IV RC）
+### 四、黑白负片（4 款，配 Ilford Multigrade IV RC 2 号纸）
 
 > 采用 8 色相 Chroma 全降为 `-100`、利用 Color Blender 8 色相 **Brightness（明度）** 精确还原每款黑白胶片对红/橙/黄/绿/青/蓝/紫/品红的光谱灰阶灵敏度，再叠合各自特征反差曲线。
 
@@ -136,11 +141,10 @@
 
 ## 技术原理与使用边界说明
 
-1. **格式与合规校验**：全部 29 个 `.NP3` 均按尼康 `NCP v0310` TLV 结构编码，编解码器先对 5 份真机样本（含 3 份 978 B Flexible Color 样本）完成 **100% SHA-256 逐字节回环验证**，29 个成品全部通过字段合法性与 257 点曲线单调性校验。
-2. **相机直出友好调校**：拟合过程以 CIE Lab $\Delta E_{2000}$ 为目标，对中性灰与常见肤色区域赋予更高权重，并对过度抬升的黑位与钨丝灯卷极端偏色做了温和收敛，兼顾胶片韵味与机内直出实用性。
+1. **新版校准管线（Minilab 65³ + Negative Hue）**：v2.0.0 使用 `SpektraLab-Windows` V2 引擎重新采样 33³ sRGB 色表与 257 级灰阶。其中 `Kodak Portra 400 + Portra Endura` 使用官方 65³ Minilab 校准表，其余 20 款彩负印相使用 `Negative Hue` 保留光学印相明度与饱和度同时从底片恢复准确色相并在相纸色域内平滑压缩，大幅改善高饱和区的色偏，同时让 `.NP3` 拟合平均 $\Delta E_{2000}$ 从 3.72 降至 **3.43**。
+2. **格式与合规校验**：全部 29 个 `.NP3` 均按尼康 `NCP v0310` TLV 结构编码，编解码器先对 5 份真机样本（含 3 份 978 B Flexible Color 样本）完成 **100% SHA-256 逐字节回环验证**，29 个成品全部通过字段合法性、唯一性（29 个独立 SHA-256）与 257 点曲线单调性校验。
 3. **机内 `.NP3` 的物理边界**：
-   - `.NP3` 只能表达全局影调曲线与色彩映射，**无法在机内模拟胶片颗粒（Grain）、红光晕（Halation）、成色剂边缘扩散与片边齿孔**。需要完整物理暗房效果时请使用后期软件 [Film-Simulation](https://github.com/baigeili341-dev/Film-Simulation)。
-   - **注 1**：物理上 CineStill 800T 本质上是剥离了防光晕石墨层（remjet）的 Kodak Vision3 500T，在关闭光晕效应后二者在引擎中的纯色彩与灰阶响应一致，本仓库仍保留两个独立预设名以便整理。
+   - `.NP3` 只能表达全局影调曲线与色彩映射，**无法在机内模拟胶片颗粒（Grain）、红光晕（Halation）、成色剂边缘扩散与片边齿孔**。需要完整物理暗房效果时请使用后期软件 [SpektraLab-Windows](https://github.com/zhao-hang-yu/SpektraLab-Windows) 或 [Film-Simulation](https://github.com/baigeili341-dev/Film-Simulation)。
    - **关于高光白点**：本套预设保留了物理相纸的纸基白度（$D_{\min}$）特征，曲线高光端呈柔和的暗房相纸白（并非刺眼纯白 255），适合追求纸质柔和感的用户。
 
 ---
@@ -150,15 +154,16 @@
 本仓库 `.NP3` 预设为基于以下开源项目与胶片配置数据生成的直接衍生物，遵循 **CC BY-SA 4.0** 协议发布（完整许可文本见 [SPEKTRAFILM_LICENSE.txt](SPEKTRAFILM_LICENSE.txt)）：
 
 - **原始胶片物理模型与 28 款实测配置**：**Andrea Volpato** — [andreavolpato/spektrafilm](https://github.com/andreavolpato/spektrafilm)（**CC BY-SA 4.0**）
-- **原生渲染引擎与 Windows 移植上游**：[JamesQiu2005/SpektraLab](https://github.com/JamesQiu2005/SpektraLab)（GPL-3.0）→ [trouble123456/Film-Simulation](https://github.com/trouble123456/Film-Simulation)（GPL-3.0）→ [baigeili341-dev/Film-Simulation](https://github.com/baigeili341-dev/Film-Simulation)（GPL-3.0）
+- **原生渲染引擎、Portra NC/VC 与 V2 校准管线上游**：[JamesQiu2005/SpektraLab](https://github.com/JamesQiu2005/SpektraLab)（GPL-3.0）→ [zhao-hang-yu/SpektraLab-Windows](https://github.com/zhao-hang-yu/SpektraLab-Windows)（GPL-3.0）
+- **历史 v1 基线参考**：[trouble123456/Film-Simulation](https://github.com/trouble123456/Film-Simulation)（GPL-3.0）→ [baigeili341-dev/Film-Simulation](https://github.com/baigeili341-dev/Film-Simulation)（GPL-3.0）
 - **Nikon Flexible Color 格式与标定参考**：[ssssota/nikon-flexible-color-picture-control](https://github.com/ssssota/nikon-flexible-color-picture-control)、[YCX81/lut-to-np3](https://github.com/YCX81/lut-to-np3)
 
 ---
 
 ## English Summary
 
-**29 Nikon Flexible Color Picture Control (`.NP3`, 978 B)** film-simulation recipes for EXPEED 7 Nikon cameras supporting Flexible Color (Z6 III, Z5 II, Z50 II, ZR; Zf v2.00+, Z8 v3.00+, Z9 v5.30+; not compatible in-camera with EXPEED 6 bodies like Z6 II/Z7 II/Z5/Z50/Zfc/Z30 or older `.NP2`/`.NCP` DSLRs, though usable in Nikon NX Studio), fitted from the spectral film/paper engine [spektrafilm](https://github.com/andreavolpato/spektrafilm) / [Film-Simulation](https://github.com/baigeili341-dev/Film-Simulation) in CIE Lab ($\Delta E_{2000}$), tuned for out-of-camera usability:
+**29 Nikon Flexible Color Picture Control (`.NP3`, 978 B, v2.0.0)** film-simulation recipes for EXPEED 7 Nikon cameras supporting Flexible Color (Z6 III, Z5 II, Z50 II, ZR; Zf v2.00+, Z8 v3.00+, Z9 v5.30+; usable in Nikon NX Studio for older cameras), re-fitted from the **SpektraLab V2 calibrated pipeline** (`Minilab 65³` for Portra 400 + Portra Endura, `Negative Hue` hue recovery + Oklab paper gamut compression for all other color negative pairs; mean $\Delta E_{2000}$ improved from 3.72 to **3.43**):
 
-- **17 color negative stocks** + **4 Kodak Vision3 × Kodak 2393 variants** + **4 slide films** + **4 B&W stocks** (with 8-band spectral luminance mapping).
+- **16 still color negatives** (including **Portra 160NC / 160VC / 400NC / 400VC**, curated paper pairings: `SE` = Supra Endura, `EP` = Endura Premier, `EE` = Ektacolor Edge, and CineStill 800T on Supra Endura so all 29 presets are unique) + **5 cinema negatives on Kodak Vision 2383** + **4 slide films** + **4 B&W stocks** (8-band spectral luminance mapping on Ilford Multigrade IV RC Grade 2).
 - Copy `NIKON/CUSTOMPC/PICCON01.NP3`–`PICCON29.NP3` to your SD card root for in-camera import (up to 9 slots `C-1`–`C-9` simultaneously), or load readable files from `Named/` in NX Studio.
-- Licensed under **CC BY-SA 4.0** (full attribution to Andrea Volpato / `andreavolpato/spektrafilm`, see [SPEKTRAFILM_LICENSE.txt](SPEKTRAFILM_LICENSE.txt)).
+- Licensed under **CC BY-SA 4.0** (full attribution to Andrea Volpato / `andreavolpato/spektrafilm` and upstream SpektraLab contributors; see [SPEKTRAFILM_LICENSE.txt](SPEKTRAFILM_LICENSE.txt)).

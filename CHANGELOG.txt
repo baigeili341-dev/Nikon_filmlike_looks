@@ -1,9 +1,21 @@
 CHANGELOG — Nikon Film-Like Flexible Color Picture Controls (.NP3)
-Date: 2026-12-03
-Derived from: spektrafilm profiles (Andrea Volpato, CC BY-SA 4.0) rendered via Film-Simulation v3.0.0-mod1 (0.1.0+libraw.202611+vram1).
+Derived from: spektrafilm profiles (Andrea Volpato, CC BY-SA 4.0) and SpektraLab Mac 2.4.2 / Windows V2 product profiles & calibrated print pipeline (JamesQiu2005/SpektraLab, zhao-hang-yu/SpektraLab-Windows).
+
+v2.0.0 (2026-12-04):
+- Re-rendered and re-fitted all 29 Nikon Flexible Color (.NP3, 978 bytes) presets using SpektraLab Windows V2 (windows-v2.0.0-alpha.2, spektrafilm-native 0.1.0, Nov 19 2026).
+- Adopted the V2 calibrated print pipeline: 65^3 Minilab calibrated transform for Kodak Portra 400 + Kodak Portra Endura, and Negative Hue (negative-derived hue recovery + Oklab paper gamut compression) for all remaining color negative + print stock pairs. Overall mean CIEDE2000 improved from 3.72 to 3.43 across all 29 presets.
+- Added 4 classic portrait negative stocks from SpektraLab 2.4.2: Kodak Portra 160NC, Portra 160VC, Portra 400NC, and Portra 400VC.
+- Consolidated cinema negative stocks to Kodak Vision 2383 only (removed the 4 Kodak 2393 duplicate variants).
+- Differentiated still color negative paper pairings by film character:
+  - Kodak Ektar 100 -> Kodak Endura Premier (EP)
+  - Kodak Gold 200 & Kodak Ultramax 400 -> Kodak Ektacolor Edge (EE)
+  - Kodak Portra 160VC, Portra 400VC & CineStill 800T -> Kodak Supra Endura (SE; resolves prior CineStill 800T / Vision3 500T duplicate)
+  - Kodak Portra 160/160NC/400/400NC/800/Push1/Push2 -> Kodak Portra Endura
+  - Fujifilm C200 / Pro 400H / X-Tra 400 -> Fujifilm Crystal Archive Type II
+- Verified all 29 NP3 files are unique (29 distinct SHA-256 hashes), 978-byte valid Flexible Color TLV records, and byte-identical between Named/ and NIKON/CUSTOMPC/PICCON01.NP3..PICCON29.NP3.
 
 v1.0.0 (2026-12-03):
-- Initial release of 29 Nikon Flexible Color (.NP3, 978 bytes) film-simulation Picture Controls.
-- Includes 17 color negative stocks (paired with default print papers), 4 Kodak Vision3 + Kodak 2393 high-contrast print stock variants, 4 color reversal (slide) films, and 4 black-and-white negative films with 8-band spectral luminance response.
+- Initial release of 29 Nikon Flexible Color (.NP3, 978 bytes) film-simulation Picture Controls rendered via Film-Simulation v3.0.0-mod1 (0.1.0+libraw.202611+vram1).
+- Included 17 color negative stocks (paired with default print papers), 4 Kodak Vision3 + Kodak 2393 high-contrast print stock variants, 4 color reversal (slide) films, and 4 black-and-white negative films with 8-band spectral luminance response.
 - Tuned for camera out-of-camera (SOOC) usability with gentle black-floor and neutral-axis regularization.
 - Provided in both readable Named/ filenames and camera-ready NIKON/CUSTOMPC/PICCON01.NP3..PICCON29.NP3 format.
