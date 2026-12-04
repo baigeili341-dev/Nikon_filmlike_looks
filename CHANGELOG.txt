@@ -1,6 +1,16 @@
 CHANGELOG — Nikon Film-Like Flexible Color Picture Controls (.NP3)
 Derived from: spektrafilm profiles (Andrea Volpato, CC BY-SA 4.0) and SpektraLab Mac 2.4.2 / Windows V2 product profiles & calibrated print pipeline (JamesQiu2005/SpektraLab, zhao-hang-yu/SpektraLab-Windows).
 
+v5.1 (2026-12-04):
+- Calibrated all 29 Nikon Flexible Color (.NP3, 978 bytes) presets against empirical Nikon Z5 II studio ColorChecker captures (inverse Standard-to-scene-linear model) with physical glare and DIR coupler simulation enabled and soft paper-white adaptation to sRGB 253.5.
+- Upgraded stylization to Polar CIELCh separation: amplifies authentic hue shifts (with skin-tone protection) while prohibiting desaturation amplification, restoring slide film vibrancy (Provia 100F, Velvia 100, Ektachrome 100, Kodachrome 64) and cinema stock richness (Vision3 50D/200T/250D/500T, Verita 200D, CineStill 800T).
+- Applied gentle black-point compensation (L* floor 0.0, black anchor 0-3) eliminating shadow milkiness while passing 29/29 strict monotonicity and no-flat-crushing checks (min slope >= 0.05 over input 0-128).
+- Restored strong red dark-channel protection (0/25 color presets clipping to 0.000) and blue-sky violet damping.
+- Refined targeted film signatures: cool-cyan shadow split on Kodak 2383 cinema prints (eliminating yellow-green shadow bleed), warm golden midtone/highlight glow on Kodak Gold 200 EE with controlled skin warmth, clean neutral-cool shadow alignment on Ektachrome 100 and Provia 100F, and historically ordered B&W contrast hierarchy (HP5 Plus 400 -> Acros 100 II -> T-Max 100 -> Tri-X 400).
+- Replaced harsh digital default sharpening/clarity (+2.00/+1.00/0.00) with 6-category anti-digital quarter-step micro-contrast profiles (Sharpening / Mid-range Sharpening / Clarity) written directly into each NP3 for native EXPEED 7 rendering.
+- Added 4 full 29-preset contact-sheet previews (DSC_0720, DSC_0307, DSC_0392, DSC_0125) in Previews/.
+- Verified all 29 NP3 pairs are 978 bytes, byte-identical between Named/ and NIKON/CUSTOMPC/PICCON01.NP3..PICCON29.NP3, 29 unique SHA-256 hashes, with all 87 micro-contrast slider values verified on binary readback.
+
 v2.0.0 (2026-12-04):
 - Re-rendered and re-fitted all 29 Nikon Flexible Color (.NP3, 978 bytes) presets using SpektraLab Windows V2 (windows-v2.0.0-alpha.2, spektrafilm-native 0.1.0, Nov 19 2026).
 - Adopted the V2 calibrated print pipeline: 65^3 Minilab calibrated transform for Kodak Portra 400 + Kodak Portra Endura, and Negative Hue (negative-derived hue recovery + Oklab paper gamut compression) for all remaining color negative + print stock pairs. Overall mean CIEDE2000 improved from 3.72 to 3.43 across all 29 presets.
